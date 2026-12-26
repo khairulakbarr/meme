@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AlphaTrack Meme Hunter</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meme Hunter"><meta name="theme-color" content="#0b0c0e">
+<style>
+:root{--bg:#0b0c0e;--panel:#121417;--line:#272b31;--ink:#f1f3f5;--dim:#9aa1ab;--acc:#5cf2c2;--dn:#ff6f7d;--warn:#ffd166;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 -apple-system,system-ui,sans-serif;padding:14px max(14px,env(safe-area-inset-right)) 40px}
+h1{font-size:18px;margin:0 0 10px}h1 em{color:var(--acc);font-style:normal}h2{font-size:14px}
+button,input,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:7px 12px}button{cursor:pointer}button.on{background:var(--acc);color:var(--bg);font-weight:600}
+input,select{font-size:16px}.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.c,#box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}.c:hover{border-color:var(--acc)}
+.r{display:flex;justify-content:space-between;gap:8px;margin:4px 0}small{color:var(--dim)}.up{color:var(--acc)}.dn{color:var(--dn)}.wn{color:var(--warn)}a{color:var(--acc)}
+#box{position:fixed;inset:auto 8px 8px auto;width:min(380px,calc(100% - 16px));max-height:85vh;overflow:auto;box-shadow:0 10px 40px #000}#box:empty{display:none}
+body{padding-top:0;max-width:1500px;margin:auto}
+#top{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:12px}#top h1,#tabs{margin:0}
+#tabs{background:var(--panel);border-radius:99px;padding:4px}#tabs button{border:0}
+#sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}#sum div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;color:var(--dim)}#sum b{display:block;font-size:20px;color:var(--ink)}
+#list{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.hd{display:flex;gap:10px;align-items:center}.hd img,.av{width:42px;height:42px;border-radius:12px;background:var(--line);object-fit:cover;display:grid;place-items:center}.hd>span:nth-child(2){flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ring{width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--v)*1%),var(--line) 0);display:grid;place-items:center}.ring b{width:36px;height:36px;border-radius:50%;background:var(--panel);display:grid;place-items:center}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0}.g.m{grid-template-columns:repeat(3,1fr)}.g div{background:#1a1d22;border-radius:9px;padding:5px 7px}.g small{display:block;font-size:10px}
+.pb{height:6px;border-radius:6px;background:var(--dn);overflow:hidden}.pb i{display:block;height:100%;background:var(--acc)}
+.act{display:flex;gap:6px;margin-top:10px}.act button{flex:1;white-space:nowrap;padding:7px 4px}
+@media(max-width:600px){#sum{grid-template-columns:repeat(2,1fr)}#list{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+#buyrow{align-items:center}#amt{width:110px}
+.hist{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;overflow-wrap:anywhere}
+@media(max-width:800px){.hist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><link rel="apple-touch-icon" href="data:image/png;base64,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"></head><body>
+
+<div id="top"><h1>🎯 Alpha<em>Track</em> Meme Hunter <small>Solana</small></h1><div class="bar" id="tabs"><button data-t="hunt" class="on">🔎 Buruan</button><button data-t="log">📓 Jurnal</button><button data-t="bag">👛 Demo spot</button></div></div>
+<div id="sum"></div>
+<div class="bar" id="filters"><select id="age"><option value="1e9">Semua umur</option><option value="1">&lt; 1 jam</option><option value="6">&lt; 6 jam</option><option value="24">&lt; 24 jam</option></select>
+<select id="liq"><option value="10000">Likuiditas ≥ $10K</option><option value="30000">≥ $30K</option><option value="100000">≥ $100K</option><option value="0">Semua (bahaya)</option></select><select id="top10" aria-label="Top 10 holder"><option value="10">Top 10 holder ≤ 10%</option><option value="20">≤ 20%</option><option value="30">≤ 30%</option><option value="100">Holder: semua</option></select><button id="strict" aria-pressed="false">🔒 Filter ketat: mati</button><button id="alert" aria-pressed="false">🔔 Alert: mati</button><button id="go">🔄 Pindai</button></div>
+<div class="bar" id="buyrow"><label for="amt">Jumlah beli demo ($)</label><input id="amt" type="number" inputmode="decimal" min="1" value="25"><button data-amt="10">$10</button><button data-amt="25">$25</button><button data-amt="50">$50</button><button data-amt="100">$100</button></div>
+<p id="st" role="status"></p><div id="al" role="status"></div><div id="list"></div><div id="box"></div>
+<script>
+const $=s=>document.querySelector(s),API='https://api.dexscreener.com';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=n=>'$'+Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:2}).format(n||0),px=n=>'$'+(+n).toLocaleString('en',{maximumSignificantDigits:4});
+const pc=n=>`<span class="${n>=0?'up':'dn'}">${n>=0?'+':''}${(+n||0).toFixed(1)}%</span>`;
+const get=async u=>{const r=await fetch(u);if(!r.ok)throw Error('HTTP '+r.status);return r.json()};
+let coins=[],tab='hunt',S={log:[],bag:[],hist:[],cash:500,amt:25};
+try{Object.assign(S,JSON.parse(localStorage.getItem('meme')))}catch(e){}
+const save=()=>{try{localStorage.setItem('meme',JSON.stringify(S))}catch(e){}};
+
+async function pairs(addr){
+ const best={};
+ for(let i=0;i<addr.length;i+=30)for(const p of await get(`${API}/tokens/v1/solana/${addr.slice(i,i+30).join(',')}`)){
+  const a=p.baseToken.address;if(!best[a]||(p.liquidity?.usd||0)>best[a].liq)best[a]=analyze(p)}
+ return best;
+}
+function analyze(p){
+ const liq=p.liquidity?.usd||0,age=p.pairCreatedAt?(Date.now()-p.pairCreatedAt)/36e5:null;
+ const t5=p.txns?.m5||{},t1=p.txns?.h1||{},n5=(t5.buys||0)+(t5.sells||0),n1=(t1.buys||0)+(t1.sells||0);
+ const speed=n1?n5*12/n1:0,buy=n5?t5.buys/n5:.5,v24=p.volume?.h24||0,h1=p.priceChange?.h1||0,h6=p.priceChange?.h6||0;
+ const score=n5<20?0:Math.round(Math.max(0,Math.min(100,(speed-.8)*40+(buy-.45)*200+Math.min(30,(p.volume?.h1||0)/(liq||1)*30)+(n5>=20?15:0))));
+ const flags=[];if(liq<10000)flags.push('likuiditas tipis');if(age!=null&&age<1)flags.push('umur < 1 jam');
+ if(v24>liq*30)flags.push('volume janggal');if(n1>50&&!t1.sells)flags.push('tidak ada penjualan');if(h1<-40)flags.push('sedang ambles');
+ const red=liq<10000||(n1>50&&!t1.sells)||h1<-40;
+ const stage=h6>200||h1>80||(p.priceChange?.h24||0)>200?'🏃 Sudah lari':speed>1.5&&buy>.55?'🔥 Sedang panas':n5<20?'💤 Sepi':'🌱 Masih tenang';
+ return{v5:p.volume?.m5||0,img:p.info?.imageUrl,dex:p.dexId,links:[...(p.info?.websites||[]),...(p.info?.socials||[])],fdv:p.fdv,v1:p.volume?.h1||0,h24:p.priceChange?.h24||0,b5:t5.buys||0,s5:t5.sells||0,b1:t1.buys||0,s1:t1.sells||0,a:p.baseToken.address,s:p.baseToken.symbol,n:p.baseToken.name,p:+p.priceUsd,liq,age,v24,mc:p.marketCap||p.fdv,h1,h6,m5:p.priceChange?.m5||0,buy,score,flags,red,stage};
+}
+const reps={};let checking=false;
+async function report(a){
+ if(reps[a]&&Date.now()-reps[a].t<6e5)return reps[a];
+ let r={t:Date.now(),top:null};
+ try{const d=await get(`https://api.rugcheck.xyz/v1/tokens/${a}/report`);
+  if(!d.token||!('mintAuthority'in d.token)||!('freezeAuthority'in d.token)||!d.topHolders?.length)throw 0;
+  // akun pool likuiditas tidak dihitung sebagai holder
+  const pool=x=>[x.owner,x.address].some(k=>d.knownAccounts?.[k]?.type==='AMM');
+  r={t:Date.now(),d,top:d.topHolders.filter(x=>!pool(x)).slice(0,10).reduce((s,x)=>s+x.pct,0)};
+ }catch(e){r.t-=54e4}
+ return reps[a]=r;
+}
+const base=()=>coins.filter(c=>c.liq>=+$('#liq').value&&($('#age').value>=1e9||c.age!=null&&c.age<=+$('#age').value));
+let strict=false;
+// ok: true lolos, false gagal, null belum diketahui
+function checks(c){
+ const d=reps[c.a]?.d,pool=x=>[x.owner,x.address].some(k=>d.knownAccounts?.[k]?.type==='AMM');
+ const lp=d?.markets?.map(m=>m.lp?.lpLockedPct).filter(v=>v!=null);
+ return[['Likuiditas ≥ $20K',c.liq>=2e4],['Likuiditas ≥ 10% market cap',c.mc>0&&c.liq/c.mc>=.1],['Volume 1j ≥ $5K',c.v1>=5000],['Transaksi 5m ≥ 20',c.b5+c.s5>=20],['Penjualan 1j ≥ 10',c.s1>=10],['Umur ≥ 1 jam',c.age!=null&&c.age>=1],['Belum naik >200% (24j)',c.h24<=200],['Tidak ambles >20% (1j)',c.h1>-20],
+ ['Mint & freeze mati',d?!d.token.mintAuthority&&!d.token.freezeAuthority:null],['Holder terbesar ≤ 5%',d?d.topHolders.filter(x=>!pool(x)).every(x=>x.pct<=5):null],['Tanpa risiko "danger"',d?!(d.risks||[]).some(r=>r.level==='danger'):null],['LP terkunci ≥ 90%',lp?.length?Math.max(...lp)>=90:null]];
+}
+// data LP sering tidak ada, jadi "belum diketahui" pada LP tidak menggugurkan
+const passes=c=>checks(c).every(([n,ok])=>ok===true||ok===null&&n.startsWith('LP'));
+async function holders(){
+ if(checking||+$('#top10').value>=100&&!strict)return;checking=true;
+ let c,n=0;while(n++<60&&(c=base().find(x=>!reps[x.a]||Date.now()-reps[x.a].t>6e5))){await report(c.a);if(tab==='hunt')draw();await new Promise(r=>setTimeout(r,500))}
+ checking=false;
+}
+// alert "bangun dari diam": volume 5 menit melonjak, pembeli dominan, lalu lolos cek holder
+let alertOn=false,audio,hits=[],busy=false;const seen={};
+const breakout=c=>c.liq>=1e4&&c.b5+c.s5>=50&&c.v5>=c.v1/4&&c.buy>=.55&&c.m5>0&&c.h1<200;
+function beep(){try{const o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(audio.currentTime+.4)}catch(e){}}
+async function watch(){
+ if(!alertOn||busy||!S.watch?.length)return;busy=true;
+ try{coins=Object.values(await pairs(S.watch)).sort((a,b)=>b.score-a.score);draw();
+  for(const c of coins.filter(x=>breakout(x)&&!(Date.now()-seen[x.a]<18e5)).slice(0,5)){
+   const r=await report(c.a),d=r.d;if(!d)continue;
+   const pool=x=>[x.owner,x.address].some(k=>d.knownAccounts?.[k]?.type==='AMM'),big=Math.max(0,...d.topHolders.filter(x=>!pool(x)).map(x=>x.pct));
+   if(d.token.mintAuthority||d.token.freezeAuthority||big>10||r.top>30||(d.risks||[]).some(x=>x.level==='danger'))continue;
+   seen[c.a]=Date.now();hits.unshift({a:c.a,t:`${new Date().toLocaleTimeString('id')} · ${c.s} · 5m +${c.m5.toFixed(1)}% · vol 5m ${num(c.v5)} · holder terbesar ${big.toFixed(1)}%`});hits=hits.slice(0,5);
+   $('#al').innerHTML=hits.map(x=>`<div class="c r"><span>🚨 ${esc(x.t)}</span><button data-check="${x.a}">Cek</button></div>`).join('');
+   beep();navigator.vibrate?.(300);try{if(Notification.permission==='granted')new Notification('Meme Hunter: '+c.s,{body:'Volume 5 menit melonjak'})}catch(e){}
+  }
+ }catch(e){}
+ busy=false;
+}
+async function scan(){
+ $('#st').textContent='Memindai…';
+ try{
+  const res=await Promise.allSettled(['/token-profiles/latest/v1','/token-profiles/recent-updates/v1','/token-boosts/latest/v1','/token-boosts/top/v1'].map(u=>get(API+u)));
+  const addr=[...new Set(res.flatMap(r=>r.value||[]).filter(t=>t.chainId==='solana'&&/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(t.tokenAddress)).map(t=>t.tokenAddress))];
+  if(!addr.length)throw Error('daftar token kosong');
+  S.watch=[...new Set([...addr,...(S.watch||[])])].slice(0,150);save();coins=Object.values(await pairs(S.watch)).sort((a,b)=>b.score-a.score);draw();holders();
+  $('#st').textContent=`${coins.length} token dari daftar profil dan boost DEX Screener, ${new Date().toLocaleTimeString('id')}.`;
+ }catch(e){$('#st').textContent=`Gagal memindai (${e.message}). Coba lagi sebentar.`}
+}
+const ageTxt=h=>h==null?'?':h<1?Math.round(h*60)+' mnt':h<48?h.toFixed(1)+' jam':Math.round(h/24)+' hari';
+const when=t=>t?new Date(t).toLocaleString('id',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'—';
+// satu baris detail posisi, untuk yang masih terbuka maupun yang sudah dijual
+function row(b,value,exit,end,btn){
+ const f=(l,v)=>`<div><small>${l}</small><br>${v}</div>`,r=value-b.cost,cls=r>=0?'up':'dn',sign=r>=0?'+$':'-$';
+ return`<div class="hist">${f('Token',`<b>${esc(b.s)}</b>`)}${f('Harga masuk',px(b.p))}${f(end?'Harga keluar':'Harga kini',px(exit))}${f('Jumlah beli','$'+(+b.cost).toFixed(2))}${f('Jumlah token',(+b.q).toLocaleString('id',{maximumSignificantDigits:6}))}${f(end?'Diterima':'Nilai kini','$'+value.toFixed(2))}${f('Untung/rugi $',`<b class="${cls}">${sign}${Math.abs(r).toFixed(2)}</b>`)}${f('Untung/rugi %',pc(r/b.cost*100))}${f('Dibeli',when(b.t))}${f(end?'Dijual':'Status',end?when(end):btn)}</div>`;
+}
+function draw(){
+ $('#buyrow').hidden=tab==='log';
+ $('#filters').hidden=tab!=='hunt';
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+ let h='';
+ const max=+$('#top10').value,all=base(),shown=all.filter(c=>(max>=100||reps[c.a]?.top!=null&&reps[c.a].top<=max)&&(!strict||passes(c)));
+ const wait=all.filter(c=>!reps[c.a]).length,fail=all.filter(c=>reps[c.a]&&reps[c.a].top==null).length;
+ $('#sum').hidden=tab!=='hunt';
+ $('#sum').innerHTML=[['Dipindai',coins.length],['Lolos filter',shown.length],['🔥 Sedang panas',shown.filter(c=>c.stage.includes('panas')).length],['Momentum tertinggi',shown[0]?esc(shown[0].s)+' · '+shown[0].score:'—']].map(x=>`<div>${x[0]}<b>${x[1]}</b></div>`).join('');
+ const cell=(l,v)=>`<div><small>${l}</small>${v}</div>`;
+ if(tab==='hunt')h=shown.map(c=>{const r=reps[c.a];return`<div class="c"><div class="hd">${/^https:/.test(c.img)?`<img src="${esc(c.img)}" alt="" loading="lazy">`:`<span class="av">${esc((c.s||'?')[0])}</span>`}<span><b>${c.red?'🔴':c.flags.length?'🟡':'⚪'} ${esc(c.s)}</b><br><small>${esc(c.n)} · ${esc(c.dex)}</small></span><span class="ring" style="--v:${c.score}" title="Momentum"><b>${c.score}</b></span></div>
+ <div class="r"><b style="font-size:18px">${px(c.p)}</b><span>${c.stage}</span></div>
+ <div class="g">${[['5m',c.m5],['1 jam',c.h1],['6 jam',c.h6],['24 jam',c.h24]].map(x=>cell(x[0],pc(x[1]))).join('')}</div>
+ <div class="g m">${cell('Likuiditas',num(c.liq))}${cell('Market cap',num(c.mc))}${cell('FDV',num(c.fdv))}${cell('Volume 1j',num(c.v1))}${cell('Volume 24j',num(c.v24))}${cell('Umur',ageTxt(c.age))}${cell('Beli/jual 5m',c.b5+' / '+c.s5)}${cell('Beli/jual 1j',c.b1+' / '+c.s1)}${cell('Top 10 holder',r?.top!=null?r.top.toFixed(1)+'%':'belum ada')}</div>
+ <small>Tekanan beli 5m: ${Math.round(c.buy*100)}%</small><div class="pb"><i style="width:${c.buy*100}%"></i></div>
+ <small class="wn">${c.flags.join(', ')}</small>
+ <details><summary>Uji mutu: ${checks(c).filter(x=>x[1]===true).length} dari ${checks(c).length} lolos</summary>${checks(c).map(([n,ok])=>`<div class="${ok?'up':ok===false?'dn':'wn'}">${ok?'✓':ok===false?'✗':'?'} ${n}</div>`).join('')}</details>
+ <div class="r"><button data-copy="${c.a}">📋 ${c.a.slice(0,4)}…${c.a.slice(-4)}</button><span>${c.links.filter(l=>/^https:/.test(l.url)).slice(0,3).map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.type||l.label||'web')}</a>`).join(' · ')}</span></div>
+ <div class="act"><button data-check="${c.a}">🛡️ Cek rug</button><button data-mark="${c.a}">📌 Tandai</button><button data-buy="${c.a}">🛒 Demo $${S.amt}</button></div></div>`}).join('')||`<p>${strict&&!wait?'Belum ada token yang lolos filter ketat. Itu wajar; tunggu pemindaian berikutnya.':(max<100||strict)&&wait?`Memeriksa holder, sisa ${wait} token…`:max<100&&fail?`${fail} token tidak bisa diperiksa holder-nya, jadi disembunyikan. Pilih "Holder: semua" untuk melihatnya.`:'Tidak ada token yang cocok dengan filter.'}</p>`;
+ if(tab==='log')h=S.log.map((l,i)=>`<div class="c"><div class="r"><b>${esc(l.s)}</b><button data-del="${i}">Hapus</button></div><div class="r"><span>Ditandai ${px(l.p)}</span><small>${new Date(l.t).toLocaleString('id')}</small></div><div class="r"><span>Kini ${l.now?pc((l.now/l.p-1)*100):'…'}</span><span>≥1j ${l.h1!=null?pc(l.h1):'—'}</span><span>≥24j ${l.h24!=null?pc(l.h24):'—'}</span></div></div>`).join('')||'<p>Belum ada token yang ditandai.</p>';
+ if(tab==='bag'){
+  const open=S.bag.reduce((s,x)=>s+x.q*(x.now||x.p),0),real=S.hist.reduce((s,x)=>s+x.got-x.cost,0);
+  h=`<div class="hist">${[['Kas virtual','$'+S.cash.toFixed(2)],['Nilai posisi terbuka','$'+open.toFixed(2)],['Untung/rugi terealisasi',(real<0?'-$':'+$')+Math.abs(real).toFixed(2)],['Menang',S.hist.filter(x=>x.got>x.cost).length+' dari '+S.hist.length],['Catatan','Biaya 1% dan slippage disimulasikan']].map(x=>`<div><small>${x[0]}</small><br><b>${x[1]}</b></div>`).join('')}</div>`
+  +'<h2 style="grid-column:1/-1">Posisi terbuka</h2>'+(S.bag.map((b,i)=>row(b,b.q*(b.now||b.p),b.now||b.p,null,`<button data-sell="${i}">Jual semua</button>`)).join('')||'<p>Belum ada posisi.</p>')
+  +'<h2 style="grid-column:1/-1">Riwayat posisi</h2>'+(S.hist.map(x=>row(x,x.got,x.exit,x.end)).join('')||'<p>Belum ada posisi yang dijual.</p>');
+ }
+ $('#list').innerHTML=h;
+}
+async function track(){
+ const list=[...S.log,...S.bag];if(!list.length)return;
+ try{const m=await pairs([...new Set(list.map(x=>x.a))].slice(0,90));
+  for(const x of list)if(m[x.a]){x.now=m[x.a].p;x.liq=m[x.a].liq}
+  for(const l of S.log)if(m[l.a]){const h=(Date.now()-l.t)/36e5,r=(l.now/l.p-1)*100;if(h>=1&&l.h1==null)l.h1=r;if(h>=24&&l.h24==null)l.h24=r}
+  save();if(tab!=='hunt')draw()}catch(e){}
+}
+async function check(c){
+ const box=$('#box'),head=`<div class="r"><b>${esc(c.s)} <small>${esc(c.n)}</small></b><button data-x>Tutup</button></div>`;
+ const links=`<p><a target="_blank" rel="noopener" href="https://dexscreener.com/solana/${c.a}">DEX Screener</a> · <a target="_blank" rel="noopener" href="https://gmgn.ai/sol/token/${c.a}">GMGN</a> · <a target="_blank" rel="noopener" href="https://rugcheck.xyz/tokens/${c.a}">RugCheck</a></p><small>Kontrak: ${c.a}</small>`;
+ box.innerHTML=head+'<p>Memeriksa…</p>'+links;
+ let out;
+ try{const d=await get(`https://api.rugcheck.xyz/v1/tokens/${c.a}/report`);
+  if(!d.token||!('mintAuthority'in d.token)||!('freezeAuthority'in d.token)||!d.topHolders?.length)throw 0;
+  const pool=x=>[x.owner,x.address].some(k=>d.knownAccounts?.[k]?.type==='AMM'),top=d.topHolders.filter(x=>!pool(x)).slice(0,10).reduce((s,x)=>s+x.pct,0),bad=[];
+  if(d.token.mintAuthority)bad.push('Hak mint masih aktif: suplai bisa ditambah');
+  if(d.token.freezeAuthority)bad.push('Hak freeze masih aktif: saldo bisa dibekukan');
+  const risks=(d.risks||[]).map(r=>r.name);
+  const lvl=bad.length||c.red||(d.risks||[]).some(r=>r.level==='danger')?'🔴 Bahaya':top>30||c.flags.length||risks.length?'🟡 Waspada':'🟢 Tidak ada tanda bahaya yang terdeteksi';
+  out=`<h2>${lvl}</h2><p>10 holder terbesar: ${top.toFixed(1)}% (pool yang dikenali tidak dihitung)</p><p>${[...bad,...risks,...c.flags].map(esc).join('<br>')}</p><small>Lampu hijau bukan jaminan aman.</small>`;
+ }catch(e){out='<h2>⚪ Belum bisa diperiksa</h2><p>Anggap belum aman. Cek manual lewat link di bawah.</p>'}
+ box.innerHTML=head+out+links;
+}
+document.onclick=e=>{const d=e.target.dataset;if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>e.target.textContent='✅ Disalin');return}const c=coins.find(x=>x.a===(d.check||d.mark||d.buy));
+ if(d.t){tab=d.t;draw();track()}
+ else if('x'in d)$('#box').innerHTML='';
+ else if(d.check)check(c);
+ else if(d.mark){if(!S.log.some(l=>l.a===c.a))S.log.unshift({a:c.a,s:c.s,p:c.p,t:Date.now()});S.log=S.log.slice(0,60);save();e.target.textContent='✅ Ditandai'}
+ else if(d.amt){$('#amt').value=d.amt;S.amt=+d.amt;save();draw()}
+ else if(d.buy){const usd=S.amt;if(!(usd>0)||S.cash<usd||!(c.liq>0)){e.target.textContent=S.cash<usd?'Kas kurang':'Tidak bisa';return}
+  const eff=c.p*(1+usd/(c.liq/2));S.cash-=usd;S.bag.push({t:Date.now(),a:c.a,s:c.s,p:c.p,now:c.p,liq:c.liq,cost:usd,q:usd*.99/eff});save();e.target.textContent='✅ Dibeli'}
+ else if(d.del){S.log.splice(+d.del,1);save();draw()}
+ else if(d.sell){const b=S.bag[+d.sell];track().then(()=>{const i=S.bag.indexOf(b);if(i<0)return;const v=b.q*b.now;const got=v*.99/(1+v/((b.liq||1)/2));S.cash+=got;S.hist.unshift({s:b.s,p:b.p,q:b.q,cost:b.cost,t:b.t,got,exit:b.now,end:Date.now()});S.hist=S.hist.slice(0,50);S.bag.splice(i,1);save();draw()})}
+};
+$('#age').onchange=$('#liq').onchange=$('#top10').onchange=()=>{draw();holders()};$('#go').onclick=scan;$('#alert').onclick=e=>{alertOn=!alertOn;e.target.textContent='🔔 Alert: '+(alertOn?'aktif':'mati');e.target.classList.toggle('on',alertOn);e.target.setAttribute('aria-pressed',alertOn);if(alertOn){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume();beep();Notification.requestPermission()}catch(x){}watch()}};setInterval(watch,30000);$('#amt').value=S.amt;$('#amt').onchange=e=>{S.amt=Math.round(Math.max(1,+e.target.value||25)*100)/100;e.target.value=S.amt;save();draw()};$('#strict').onclick=e=>{strict=!strict;e.target.textContent='🔒 Filter ketat: '+(strict?'aktif':'mati');e.target.classList.toggle('on',strict);e.target.setAttribute('aria-pressed',strict);draw();holders()};
+scan();track();setInterval(scan,120000);setInterval(track,60000);
+</script></body></html>
